@@ -17,7 +17,7 @@ public class Launcher {
     private double SP = 0;
     public Launcher(@NonNull HardwareMap hardwareMap) {
         //initialize the motors and servos so they can actually be used
-        S1 = hardwareMap.get(DcMotor.class, "S1");
+
         S2 = hardwareMap.get(DcMotor.class, "S2");
 
 
@@ -39,5 +39,6 @@ public class Launcher {
     public String getTel() {
         return (" Launcher power: " + SP );
     }
+
 
     }

@@ -9,7 +9,7 @@ import org.firstinspires.ftc.teamcode.systems.DriveTrain;
 import org.firstinspires.ftc.teamcode.systems.Indexer;
 import org.firstinspires.ftc.teamcode.systems.Intake;
 import org.firstinspires.ftc.teamcode.systems.Launcher;
-
+import org.firstinspires.ftc.teamcode.systems.Encoder_Launcher;
 import java.util.List;
 
 
@@ -32,6 +32,7 @@ public class OmniDrive extends LinearOpMode {
         Launcher Shoot = new Launcher(hardwareMap);
         Intake Take = new Intake(hardwareMap);
         Indexer Index = new Indexer(hardwareMap);
+        Encoder_Launcher Fire = new Encoder_Launcher(hardwareMap);
         List<LynxModule> allHubs = hardwareMap.getAll(LynxModule.class);
         for (LynxModule hub : allHubs) {
             hub.setBulkCachingMode(LynxModule.BulkCachingMode.AUTO);
@@ -53,11 +54,13 @@ public class OmniDrive extends LinearOpMode {
             double crt = gamepad2.right_trigger;
             double  drt = gamepad1.right_trigger;
             double dlt = gamepad1.left_trigger;
+            boolean Bl2 = gamepad1.left_bumper;
             Omni.Drive(dly, dlx, drx);
+             Fire.Shooter(Bl2);
+            }
             if(unlockedSP){
                 SP = clt;
                 Shoot.speed(SP);
-            }
             if (gamepad1.yWasPressed()){
                 Take.ROS();
             }
@@ -87,4 +90,7 @@ public class OmniDrive extends LinearOpMode {
             telemetry.addLine(Omni.getTel() + " unlocked SP: " + unlockedSP + "locked InS: "+ islockIS +Shoot.getTel()+Index.getTel()+Take.getTel());
             telemetry.update();
         }
-    }}
+    }
+
+
+}
